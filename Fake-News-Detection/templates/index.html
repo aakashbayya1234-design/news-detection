@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div style="text-align:right;">
+    <a href="/about">About Project</a>
+</div>
+<div class="container">
+
+    <h1>📰 Fake News Detection System</h1>
+
+    <p class="subtitle">
+        Detect whether a news article is <strong>Real</strong> or <strong>Fake</strong> using Machine Learning
+    </p>
+
+    <!-- Upload News File -->
+    <h3>📂 Upload News File (.txt)</h3>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="file" accept=".txt" required>
+
+        <br><br>
+
+        <button type="submit">
+            📤 Upload & Predict
+        </button>
+
+    </form>
+
+    <hr>
+
+    <!-- Paste News -->
+    <form action="/predict" method="POST">
+
+        <textarea
+            name="news"
+            rows="12"
+            placeholder="Paste the news article here..."
+            required>{{ news if news else '' }}</textarea>
+
+        <br><br>
+
+        <button type="submit">
+            🔍 Predict News
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>{{ prediction }}</h2>
+
+        <h3>Confidence: {{ confidence }}%</h3>
+
+        <progress value="{{ confidence }}" max="100"></progress>
+
+    </div>
+
+    {% endif %}
+
+    <hr>
+
+    <h2>Recent Predictions</h2>
+
+    {% if history %}
+
+    <ul>
+
+        {% for item in history %}
+
+        <li>{{ item }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    {% else %}
+
+    <p>No predictions yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <button type="button" onclick="window.location.href='/'">
+        🗑 Clear
+    </button>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
